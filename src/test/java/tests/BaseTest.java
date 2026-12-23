@@ -1,31 +1,26 @@
 package tests;
 
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.edge.EdgeDriver;
-import org.testng.annotations.Test;
-import org.testng.annotations.BeforeMethod;
+import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
 
 public class BaseTest {
 
-    WebDriver driver;
+    protected WebDriver driver;
 
     @BeforeMethod
     public void setUp() {
-        driver = new EdgeDriver();
+        driver = new ChromeDriver();
         driver.manage().window().maximize();
-    }
-
-    @Test
-    public void openWebsite() {
-
-        driver.get("https://www.google.com");
-
-        System.out.println(driver.getTitle());
+        driver.get("https://opensource-demo.orangehrmlive.com/");
     }
 
     @AfterMethod
     public void tearDown() {
-        driver.quit();
+
+        if (driver != null) {
+            driver.quit();
+        }
     }
 }
