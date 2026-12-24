@@ -1,4 +1,3 @@
-
 package tests;
 
 import org.openqa.selenium.WebDriver;
@@ -11,7 +10,7 @@ import org.testng.annotations.Parameters;
 
 public class BaseTest {
 
-    protected WebDriver driver;
+    public WebDriver driver;
 
     @Parameters("browser")
     @BeforeMethod
@@ -27,9 +26,7 @@ public class BaseTest {
             driver = new EdgeDriver();
         }
 
-
         driver.manage().window().maximize();
-
         driver.get("https://opensource-demo.orangehrmlive.com/");
     }
 
