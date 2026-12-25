@@ -1,0 +1,132 @@
+[
+  {
+    "tcId": "TC_SC_01",
+    "employeeName": "PUT_REAL_NAME",
+    "referenceId": "",
+    "eventName": "Travel Allowance",
+    "status": "Submitted",
+    "fromDate": "",
+    "toDate": "",
+    "include": "Current Employees Only"
+  },
+  {
+    "tcId": "TC_SC_02",
+    "employeeName": "",
+    "referenceId": "",
+    "eventName": "",
+    "status": "",
+    "fromDate": "",
+    "toDate": "",
+    "include": ""
+  },
+  {
+    "tcId": "TC_SC_11",
+    "employeeName": "",
+    "referenceId": "",
+    "eventName": "",
+    "status": "Submitted",
+    "fromDate": "",
+    "toDate": "",
+    "include": ""
+  },
+  {
+    "tcId": "TC_SC_12",
+    "employeeName": "",
+    "referenceId": "",
+    "eventName": "Travel Allowance",
+    "status": "",
+    "fromDate": "",
+    "toDate": "",
+    "include": ""
+  },
+  {
+    "tcId": "TC_SC_13",
+    "employeeName": "",
+    "referenceId": "",
+    "eventName": "",
+    "status": "",
+    "fromDate": "",
+    "toDate": "",
+    "include": "Current Employees Only"
+  },
+  {
+    "tcId": "TC_SC_13",
+    "employeeName": "",
+    "referenceId": "",
+    "eventName": "",
+    "status": "",
+    "fromDate": "",
+    "toDate": "",
+    "include": "Current and Past Employees"
+  },
+  {
+    "tcId": "TC_SC_13",
+    "employeeName": "",
+    "referenceId": "",
+    "eventName": "",
+    "status": "",
+    "fromDate": "",
+    "toDate": "",
+    "include": "Past Employees Only"
+  },
+  {
+    "tcId": "TC_SC_14",
+    "employeeName": "PUT_REAL_NAME",
+    "referenceId": "",
+    "eventName": "",
+    "status": "",
+    "fromDate": "",
+    "toDate": "",
+    "include": ""
+  },
+  {
+    "tcId": "TC_SC_15",
+    "employeeName": "",
+    "referenceId": "PUT_REAL_REFERENCE_ID",
+    "eventName": "",
+    "status": "",
+    "fromDate": "",
+    "toDate": "",
+    "include": ""
+  },
+  {
+    "tcId": "TC_SC_16",
+    "employeeName": "",
+    "referenceId": "",
+    "eventName": "",
+    "status": "",
+    "fromDate": "2026-01-12",
+    "toDate": "2026-24-12",
+    "include": ""
+  },
+  {
+    "tcId": "TC_SC_17",
+    "employeeName": "",
+    "referenceId": "",
+    "eventName": "",
+    "status": "",
+    "fromDate": "2026-24-12",
+    "toDate": "2026-24-12",
+    "include": ""
+  },
+  {
+    "tcId": "TC_SC_18",
+    "employeeName": "",
+    "referenceId": "",
+    "eventName": "",
+    "status": "",
+    "fromDate": "2026-01-12",
+    "toDate": "",
+    "include": ""
+  },
+  {
+    "tcId": "TC_SC_18",
+    "employeeName": "",
+    "referenceId": "",
+    "eventName": "",
+    "status": "",
+    "fromDate": "",
+    "toDate": "2026-24-12",
+    "include": ""
+  }
+]

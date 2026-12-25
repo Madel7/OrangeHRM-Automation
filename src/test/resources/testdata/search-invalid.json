@@ -1,0 +1,19 @@
+[
+  { "tcId": "TC_SC_20", "employeeName": "zzzz123",
+    "errorField": "Employee Name", "expected": "Invalid"
+  },
+  { "tcId": "TC_SC_24", "employeeName": "' OR '1'='1",
+    "errorField": "Employee Name", "expected": "Invalid"
+  },
+
+  { "tcId": "TC_SC_21", "referenceId": "999999999999",
+    "errorField": "Reference Id", "expected": "Invalid"
+  },
+  { "tcId": "TC_SC_25", "referenceId": "' OR '1'='1",
+    "errorField": "Reference Id", "expected": "Invalid"
+  },
+
+  { "tcId": "TC_SC_22", "fromDate": "2026-24-12", "toDate": "2026-01-12",
+    "errorField": "To Date", "expected": "To date should be after from date"
+  }
+]
