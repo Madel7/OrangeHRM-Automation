@@ -17,8 +17,8 @@
             <class name="tests.people.MyInfoTest"/>
             <class name="tests.people.RecruitmentTest"/>
 
-            <class name="tests.requests.LeaveTest"/>
-            <class name="tests.requests.ClaimTest"/>
+            <class name="tests.requests.AssignLeaveTest"/>
+            <class name="tests.requests.ClaimSearchTest"/>
 
             <class name="tests.social.BuzzTest"/>
         </classes>
@@ -38,8 +38,8 @@
             <class name="tests.people.MyInfoTest"/>
             <class name="tests.people.RecruitmentTest"/>
 
-            <class name="tests.requests.LeaveTest"/>
-            <class name="tests.requests.ClaimTest"/>
+            <class name="tests.requests.AssignLeaveTest"/>
+            <class name="tests.requests.ClaimSearchTest"/>
 
             <class name="tests.social.BuzzTest"/>
         </classes>
@@ -58,8 +58,8 @@
             <class name="tests.people.MyInfoTest"/>
             <class name="tests.people.RecruitmentTest"/>
 
-            <class name="tests.requests.LeaveTest"/>
-            <class name="tests.requests.ClaimTest"/>
+            <class name="tests.requests.AssignLeaveTest"/>
+            <class name="tests.requests.ClaimSearchTest"/>
 
             <class name="tests.social.BuzzTest"/>
         </classes>
