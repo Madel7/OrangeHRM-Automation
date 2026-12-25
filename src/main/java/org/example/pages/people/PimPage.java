@@ -4,6 +4,8 @@ import org.example.pages.BasePage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.ElementClickInterceptedException;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import java.time.Duration;
 
@@ -53,6 +55,10 @@ public class PimPage extends BasePage {
     }
 
     public void enterEmployeeInfo(String first, String middle, String last, String id) {
+        // wait until the form finishes loading and the site fills its own ID
+        wait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".oxd-form-loader")));
+        wait.until(d -> !d.findElement(employeeIdField).getDomProperty("value").isEmpty());
+
         driver.findElement(firstNameField).sendKeys(first);
         driver.findElement(middleNameField).sendKeys(middle);
         driver.findElement(lastNameField).sendKeys(last);
@@ -71,7 +77,11 @@ public class PimPage extends BasePage {
     }
 
     public void clickSave() {
-        driver.findElement(saveButton).click();
+        wait.ignoring(ElementClickInterceptedException.class)
+                .until(d -> {
+                    d.findElement(saveButton).click();
+                    return true;
+                });
     }
 
     public boolean isSaved() {

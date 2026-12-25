@@ -16,7 +16,7 @@ public class PimTest extends BaseTest {
     String id = "" + System.currentTimeMillis() % 100000;
 
 
-    //login before every test
+//    //login before every test
     @BeforeMethod
     public void loginAsAdmin() {
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
@@ -36,18 +36,28 @@ public class PimTest extends BaseTest {
         String path = System.getProperty("user.dir") + "\\src\\test\\resources\\testdata\\photo.jpg";
 
         pimPage.open();
+//        pause();
         pimPage.clickAdd();
+//        pause();
         pimPage.uploadPhoto(path);
+//        pause();
         pimPage.enterEmployeeInfo("Peter" + id,"Tarek","Hany",id);
+//        pause();
         pimPage.clickSave();
 
         PIMPersonalDetailsPage details = new PIMPersonalDetailsPage(driver);
         details.waitForForm();
+//        pause();
         details.enterIds(id,"36ASD6");
+//        pause();
         details.enterDates("2030-15-05", "2000-20-03");
+//        pause();
         details.selectNationality("Egyptian");
+//        pause();
         details.selectMaritalStatus("Single");
+//        pause();
         details.selectGender("Female");
+//        pause();
         details.clickSave();
 
         Assert.assertTrue(details.isSaved());
@@ -102,7 +112,9 @@ public class PimTest extends BaseTest {
         PimPage pimPage = new PimPage(driver);
 
         pimPage.open();
+//        pause();
         pimPage.searchByName("Peter" + id);
+//        pause();
 
         Assert.assertTrue(pimPage.isListed("Peter" + id));
     }
@@ -114,7 +126,9 @@ public class PimTest extends BaseTest {
         PimPage pimPage = new PimPage(driver);
 
         pimPage.open();
+//        pause();
         pimPage.searchByName("Peter" + id);
+//        pause();
         pimPage.clickEdit("Peter" + id);
 
         PIMPersonalDetailsPage details = new PIMPersonalDetailsPage(driver);
@@ -132,9 +146,19 @@ public class PimTest extends BaseTest {
         PimPage pimPage = new PimPage(driver);
 
         pimPage.open();
+//        pause();
         pimPage.searchByName("Peter" + id);
+//        pause();
         pimPage.deleteEmployee("Peter" + id);
 
         Assert.assertTrue(pimPage.isDeleted());
     }
+
+//    private void pause() {
+//        try {
+//            Thread.sleep(2000); // 2 seconds
+//        } catch (InterruptedException e) {
+//            Thread.currentThread().interrupt();
+//        }
+//    }
 }

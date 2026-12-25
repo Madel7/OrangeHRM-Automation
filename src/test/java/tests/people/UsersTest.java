@@ -30,33 +30,41 @@ public class UsersTest extends BaseTest {
     }
 
 
-    //Adding a valid user
+
     @Test
     public void addValidUser() {
         //the user needs an employee , so we add one first
         PimPage pimPage = new PimPage(driver);
         pimPage.open();
+//        pause();
         pimPage.clickAdd();
+//        pause();
         pimPage.enterEmployeeInfo("Auto" + id,"","Test",id);
+//        pause();
         pimPage.clickSave();
         Assert.assertTrue(pimPage.isSaved());
 
+        //the employee is ready now link it as user
         UsersPage usersPage = new UsersPage(driver);
         usersPage.open();
+//        pause();
         usersPage.clickAdd();
+//        pause();
         usersPage.addUser("ESS", "Auto" + id, "Enabled", "user" + id, "Test@1234", "Test@1234");
+//        pause();
         usersPage.clickSave();
 
         Assert.assertTrue(usersPage.isSaved());
     }
 
 
-    //Search for the user we added
+    //add employee -> create a user -> search for it
     @Test(dependsOnMethods = "addValidUser")
     public void searchUser() {
         UsersPage usersPage = new UsersPage(driver);
 
         usersPage.open();
+//        pause();
         usersPage.searchByUsername("user" + id);
 
         Assert.assertTrue(usersPage.isListed("user" + id));
@@ -69,6 +77,7 @@ public class UsersTest extends BaseTest {
         UsersPage usersPage = new UsersPage(driver);
 
         usersPage.open();
+//        pause();
         usersPage.clickAdd();
         usersPage.clickSave();
 
@@ -82,7 +91,9 @@ public class UsersTest extends BaseTest {
         UsersPage usersPage = new UsersPage(driver);
 
         usersPage.open();
+//        pause();
         usersPage.clickAdd();
+//        pause();
         usersPage.enterUsername("Admin");
 
         Assert.assertTrue(usersPage.isDuplicateErrorShown());
@@ -95,7 +106,9 @@ public class UsersTest extends BaseTest {
         UsersPage usersPage = new UsersPage(driver);
 
         usersPage.open();
+//        pause();
         usersPage.clickAdd();
+//        pause();
         usersPage.enterPasswords("Test@1234", "Test@9999");
 
         Assert.assertTrue(usersPage.isMismatchErrorShown());
@@ -113,4 +126,12 @@ public class UsersTest extends BaseTest {
 
         Assert.assertTrue(usersPage.isDeleted());
     }
+
+//    private void pause() {
+//        try {
+//            Thread.sleep(2000); // 2 seconds
+//        } catch (InterruptedException e) {
+//            Thread.currentThread().interrupt();
+//        }
+//    }
 }
