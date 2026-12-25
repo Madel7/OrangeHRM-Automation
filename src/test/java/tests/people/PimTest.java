@@ -1,4 +1,140 @@
 package tests.people;
 
-public class PimTest {
+import org.example.pages.people.PimPage;
+import org.openqa.selenium.By;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+import tests.BaseTest;
+import org.example.pages.auth.LoginPage;
+import org.testng.annotations.BeforeMethod;
+import java.time.Duration;
+import org.example.pages.people.PIMPersonalDetailsPage;
+
+public class PimTest extends BaseTest {
+
+    //new id every run , used by all the tests
+    String id = "" + System.currentTimeMillis() % 100000;
+
+
+    //login before every test
+    @BeforeMethod
+    public void loginAsAdmin() {
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.login("Admin", "admin123");
+
+        //wait until we are inside the site
+        driver.findElement(By.className("oxd-userdropdown-name"));
+    }
+
+
+    //Adding employee without login details
+    @Test
+    public void addemployee(){
+        PimPage pimPage = new PimPage(driver);
+        String path = System.getProperty("user.dir") + "\\src\\test\\resources\\testdata\\photo.jpg";
+
+        pimPage.open();
+        pimPage.clickAdd();
+        pimPage.uploadPhoto(path);
+        pimPage.enterEmployeeInfo("Peter" + id,"Tarek","Hany",id);
+        pimPage.clickSave();
+
+        PIMPersonalDetailsPage details = new PIMPersonalDetailsPage(driver);
+        details.waitForForm();
+        details.enterIds(id,"36ASD6");
+        details.enterDates("2030-15-05", "2000-20-03");
+        details.selectNationality("Egyptian");
+        details.selectMaritalStatus("Single");
+        details.selectGender("Female");
+        details.clickSave();
+
+        Assert.assertTrue(details.isSaved());
+    }
+
+
+    //Adding employee with login details
+    @Test
+    public void addEmployeeWithLoginDetails() {
+        PimPage pimPage = new PimPage(driver);
+
+        pimPage.open();
+        pimPage.clickAdd();
+        pimPage.enterEmployeeInfo("khaled","Tarek","sherif",id + "1");
+        pimPage.enableLoginDetails();
+        pimPage.enterLoginDetails("user" + id , "Test@1234", "Test@1234");
+        pimPage.clickSave();
+        Assert.assertTrue(pimPage.isSaved());
+    }
+
+
+    //Missing first & last names fields
+    @Test
+    public void missingNamesShowRequired() {
+        PimPage pimPage = new PimPage(driver);
+
+        pimPage.open();
+        pimPage.clickAdd();
+        pimPage.clickSave();
+
+        int errors = driver.findElements(By.xpath("//span[text()='Required']")).size();
+        Assert.assertEquals(errors, 2);
+    }
+
+
+    //Using the same id again
+    @Test(dependsOnMethods = "addemployee")
+    public void duplicateIdShowsError() {
+        PimPage pimPage = new PimPage(driver);
+
+        pimPage.open();
+        pimPage.clickAdd();
+        pimPage.enterEmployeeInfo("Sara","","Ali",id);
+
+        Assert.assertTrue(pimPage.isDuplicateErrorShown());
+    }
+
+
+    //Search by name
+    @Test(dependsOnMethods = "addemployee")
+    public void searchEmployeeByName() {
+        PimPage pimPage = new PimPage(driver);
+
+        pimPage.open();
+        pimPage.searchByName("Peter" + id);
+
+        Assert.assertTrue(pimPage.isListed("Peter" + id));
+    }
+
+
+    //Search and edit the employee we added
+    @Test(dependsOnMethods = "addemployee")
+    public void editEmployee() {
+        PimPage pimPage = new PimPage(driver);
+
+        pimPage.open();
+        pimPage.searchByName("Peter" + id);
+        pimPage.clickEdit("Peter" + id);
+
+        PIMPersonalDetailsPage details = new PIMPersonalDetailsPage(driver);
+        details.waitForForm();
+        details.enterIds(id,"NEW123");
+        details.clickSave();
+
+        Assert.assertTrue(details.isSaved());
+    }
+
+
+    //Delete it at the end
+    @Test(dependsOnMethods = {"searchEmployeeByName", "editEmployee", "duplicateIdShowsError"})
+    public void deleteEmployee() {
+        PimPage pimPage = new PimPage(driver);
+
+        pimPage.open();
+        pimPage.searchByName("Peter" + id);
+        pimPage.deleteEmployee("Peter" + id);
+
+        Assert.assertTrue(pimPage.isDeleted());
+    }
 }
