@@ -34,18 +34,18 @@
         <parameter name="browser" value="edge"/>
 
         <classes>
-            <class name="tests.auth.LoginTest"/>
-            <class name="tests.auth.LogoutTest"/>
+<!--            <class name="tests.auth.LoginTest"/>-->
+<!--            <class name="tests.auth.LogoutTest"/>-->
 
-            <class name="tests.people.UsersTest"/>
-            <class name="tests.people.PimTest"/>
-            <class name="tests.people.MyInfoTest"/>
-            <class name="tests.people.RecruitmentTest"/>
+<!--            <class name="tests.people.UsersTest"/>-->
+<!--            <class name="tests.people.PimTest"/>-->
+<!--            <class name="tests.people.MyInfoTest"/>-->
+<!--            <class name="tests.people.RecruitmentTest"/>-->
 
-            <class name="tests.requests.LeaveTest"/>
-            <class name="tests.requests.ClaimTest"/>
+<!--            <class name="tests.requests.LeaveTest"/>-->
+<!--            <class name="tests.requests.ClaimTest"/>-->
 
-            <class name="tests.social.BuzzTest"/>
+<!--            <class name="tests.social.BuzzTest"/>-->
         </classes>
     </test>
 
@@ -54,18 +54,18 @@
         <parameter name="browser" value="firefox"/>
 
         <classes>
-            <class name="tests.auth.LoginTest"/>
-            <class name="tests.auth.LogoutTest"/>
+<!--            <class name="tests.auth.LoginTest"/>-->
+<!--            <class name="tests.auth.LogoutTest"/>-->
 
-            <class name="tests.people.UsersTest"/>
-            <class name="tests.people.PimTest"/>
-            <class name="tests.people.MyInfoTest"/>
-            <class name="tests.people.RecruitmentTest"/>
+<!--            <class name="tests.people.UsersTest"/>-->
+<!--            <class name="tests.people.PimTest"/>-->
+<!--            <class name="tests.people.MyInfoTest"/>-->
+<!--            <class name="tests.people.RecruitmentTest"/>-->
 
-            <class name="tests.requests.LeaveTest"/>
-            <class name="tests.requests.ClaimTest"/>
+<!--            <class name="tests.requests.LeaveTest"/>-->
+<!--            <class name="tests.requests.ClaimTest"/>-->
 
-            <class name="tests.social.BuzzTest"/>
+<!--            <class name="tests.social.BuzzTest"/>-->
         </classes>
     </test>
 

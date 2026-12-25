@@ -3,6 +3,7 @@ package org.example.pages.people;
 import org.example.pages.BasePage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import java.time.Duration;
 
@@ -78,8 +79,9 @@ public class UsersPage extends BasePage {
     }
 
     public void deleteUser(String username) {
-        driver.findElement(By.xpath("//div[@class='oxd-table-card'][contains(.,'" + username + "')]//i[contains(@class,'bi-trash')]")).click();
-        driver.findElement(confirmDelete).click();
+        By deleteButton = By.xpath("//i[@class='oxd-icon bi-trash']");
+        wait.until(ExpectedConditions.refreshed(ExpectedConditions.elementToBeClickable(deleteButton))).click();
+        click(confirmDelete);
     }
 
     public boolean isSaved() {
