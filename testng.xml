@@ -1,14 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-
-<suite name="OrangeHRM Cross Browser Suite">
-
-    <!-- Chrome Tests -->
-    <test name="Chrome Test Suite">
-        <parameter name="browser" value="chrome"/>
-
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="All Test Suite">
+    <test verbose="2" preserve-order="true" name="C:/Users/M sayed/Desktop/OrangeHRM-Automation">
         <classes>
+            <class name="tests.auth.DashboardTest">
+                <methods>
+                    <include name="verifyDashboardDisplayed"/>
+                    <include name="verifyDashboardWidgets"/>
+                    <include name="navigateToBuzzPage"/>
+                </methods>
+            </class>
+            <class name="tests.auth.LoginTest">
+                <methods>
+                    <include name="validLogin"/>
+                </methods>
+            </class>
+            <class name="tests.social.BuzzTest">
+                <methods>
+                    <include name="verifyCreateTextPost"/>
+                    <include name="verifyEmptyPost"/>
+                    <include name="verifyLikePost"/>
+                    <include name="verifyAddComment"/>
+                    <include name="verifyEditPost"/>
+                    <include name="verifyDeletePost"/>
+                    <include name="verifyShareImagePost"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
             <class name="tests.auth.LoginTest"/>
             <class name="tests.auth.LogoutTest"/>
 
