@@ -1,0 +1,13 @@
+[
+  { "tcId": "TC_CC_01", "employeeName": "a", "eventName": "Travel Allowance",
+    "currency": "Egyptian Pound", "remarks": "" },
+
+  { "tcId": "TC_CC_02", "employeeName": "a", "eventName": "Travel Allowance",
+    "currency": "Egyptian Pound", "remarks": "Taxi fees - مواصلات" },
+
+  { "tcId": "TC_CC_17_SQL", "employeeName": "a", "eventName": "Travel Allowance",
+    "currency": "Egyptian Pound", "remarks": "'; DROP TABLE claims;--" },
+
+  { "tcId": "TC_CC_17_XSS", "employeeName": "a", "eventName": "Travel Allowance",
+    "currency": "Egyptian Pound", "remarks": "<script>alert(1)</script>" }
+]

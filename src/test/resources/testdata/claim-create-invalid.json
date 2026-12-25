@@ -1,0 +1,10 @@
+[
+  {"tcId": "TC_CC_10", "employeeName": "", "eventName": "", "currency": "", "employeeError": "Required", "eventError": "Required", "currencyError": "Required"},
+  {"tcId": "TC_CC_11_EMPLOYEE", "employeeName": "", "eventName": "Travel Allowance", "currency": "Egyptian Pound", "employeeError": "Required", "eventError": "", "currencyError": ""},
+  {"tcId": "TC_CC_11_EVENT", "employeeName": "a", "eventName": "", "currency": "Egyptian Pound", "employeeError": "", "eventError": "Required", "currencyError": ""},
+  {"tcId": "TC_CC_11_CURRENCY", "employeeName": "a", "eventName": "Travel Allowance", "currency": "", "employeeError": "", "eventError": "", "currencyError": "Required"},
+  {"tcId": "TC_CC_13", "employeeName": "zzzz123", "eventName": "Travel Allowance", "currency": "Egyptian Pound", "employeeError": "Invalid", "eventError": "", "currencyError": ""},
+  {"tcId": "TC_CC_14", "employeeName": "     ", "eventName": "Travel Allowance", "currency": "Egyptian Pound", "employeeError": "Required|Invalid", "eventError": "", "currencyError": ""},
+  {"tcId": "TC_CC_16_SQL", "employeeName": "' OR '1'='1", "eventName": "Travel Allowance", "currency": "Egyptian Pound", "employeeError": "Invalid", "eventError": "", "currencyError": ""},
+  {"tcId": "TC_CC_16_XSS", "employeeName": "<script>alert(1)</script>", "eventName": "Travel Allowance", "currency": "Egyptian Pound", "employeeError": "Invalid", "eventError": "", "currencyError": ""}
+]
