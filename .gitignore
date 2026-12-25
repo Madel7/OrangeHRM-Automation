@@ -4,7 +4,7 @@ target/
 !**/src/test/**/target/
 .kotlin
 
-screenshots/
+/screenshots/
 
 ### IntelliJ IDEA ###
 .idea/modules.xml
