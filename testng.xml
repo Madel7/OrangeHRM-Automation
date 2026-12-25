@@ -4,6 +4,10 @@
 
 <suite name="OrangeHRM Cross Browser Suite">
 
+    <listeners>
+        <listener class-name="listeners.TestListener"/>
+    </listeners>
+
     <!-- Chrome Tests -->
     <test name="Chrome Test Suite">
         <parameter name="browser" value="chrome"/>
