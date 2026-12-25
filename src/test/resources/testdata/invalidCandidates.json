@@ -1,0 +1,6 @@
+[
+  {"firstName": "", "lastName": "Ali", "email": "a@example.com", "error": "Required"},
+  {"firstName": "Sara", "lastName": "", "email": "a@example.com", "error": "Required"},
+  {"firstName": "Sara", "lastName": "Ali", "email": "", "error": "Required"},
+  {"firstName": "Sara", "lastName": "Ali", "email": "sara.com", "error": "Expected format: admin@example.com"}
+]
