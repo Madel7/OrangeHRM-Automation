@@ -18,8 +18,8 @@ public class AssignLeavePage extends BasePage {
     By employeeNameInput = By.xpath("//label[normalize-space()='Employee Name']/ancestor::div[contains(@class,'oxd-input-group')]//input[@placeholder='Type for hints...']");
     By leaveTypeDropdown = By.xpath("//label[normalize-space()='Leave Type']/ancestor::div[contains(@class,'oxd-input-group')]//div[contains(@class,'oxd-select-text')]");
     By leaveBalanceText  = By.cssSelector(".orangehrm-leave-balance-text");
-    By fromDateInput     = By.xpath("//label[normalize-space()='From Date']/ancestor::div[contains(@class,'oxd-input-group')]//input[@placeholder='yyyy-dd-mm']");
-    By toDateInput       = By.xpath("//label[normalize-space()='To Date']/ancestor::div[contains(@class,'oxd-input-group')]//input[@placeholder='yyyy-dd-mm']");
+    By fromDateInput = By.xpath("//label[normalize-space()='From Date']/ancestor::div[contains(@class,'oxd-input-group')]//input");
+    By toDateInput   = By.xpath("//label[normalize-space()='To Date']/ancestor::div[contains(@class,'oxd-input-group')]//input");
     By commentsInput     = By.xpath("//label[normalize-space()='Comments']/ancestor::div[contains(@class,'oxd-input-group')]//textarea");
 
 
