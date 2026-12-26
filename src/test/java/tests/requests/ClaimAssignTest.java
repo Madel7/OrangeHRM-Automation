@@ -13,12 +13,14 @@ import java.io.IOException;
 import java.util.Map;
 
 public class ClaimAssignTest extends AuthenticatedTest {
-   ClaimAssignPage caPage;
+    ClaimAssignPage caPage;
+
     @BeforeMethod()
     public void initPage() {
         caPage = new ClaimAssignPage(driver);
         caPage.navigateTo("https://opensource-demo.orangehrmlive.com/web/index.php/claim/assignClaim");
     }
+
     @DataProvider(name = "validClaims")
     public Object[][] validClaims() throws IOException {
         return JsonReader.read("src/test/resources/testdata/claim-create-valid.json");
@@ -29,27 +31,23 @@ public class ClaimAssignTest extends AuthenticatedTest {
         return JsonReader.read("src/test/resources/testdata/claim-create-invalid.json");
     }
 
-
-
-
-    @Test(dataProvider = "validClaims")
+    @Test(description = "Verify that a claim can be created successfully using valid data", dataProvider = "validClaims")
     public void verifyClaimIsCreatedWithValidCases(Map<String, String> data) {
         caPage.createClaim(data);
-
 
         Assert.assertTrue(caPage.isClaimCreated(), data.get("tcId"));
     }
 
-    @Test
+    @Test(description = "Verify that cancelling the claim assignment process returns the user to the assigned claims page without creating a claim")
     public void verifyCancelReturnsWithoutCreatingClaim(){
         caPage.checkCancelaction();
-        String expectedUrl="https://opensource-demo.orangehrmlive.com/web/index.php/claim/viewAssignClaim";
-        String actualURL=driver.getCurrentUrl();
-        Assert.assertEquals(actualURL,expectedUrl);
+        String expectedUrl = "https://opensource-demo.orangehrmlive.com/web/index.php/claim/viewAssignClaim";
+        String actualURL = driver.getCurrentUrl();
+        Assert.assertEquals(actualURL, expectedUrl);
     }
 
-
-    @Test(dataProvider = "invalidClaims")
+    @Test(dataProvider = "invalidClaims",
+            description = "Verify that invalid claim information is rejected and appropriate validation errors are displayed")
     public void verifyInvalidClaimIsRejected(Map<String, String> data) {
         caPage.submitInvalidClaim(data);
 
@@ -68,6 +66,4 @@ public class ClaimAssignTest extends AuthenticatedTest {
 
         Assert.assertFalse(driver.getCurrentUrl().contains("/assignClaim/id/"), data.get("tcId"));
     }
-
-
 }

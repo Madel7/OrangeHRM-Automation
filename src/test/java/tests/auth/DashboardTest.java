@@ -7,7 +7,7 @@ import tests.AuthenticatedTest;
 
 public class DashboardTest extends AuthenticatedTest {
 
-    @Test
+    @Test(description = "Verify that the Dashboard page is displayed successfully after login")
     public void verifyDashboardDisplayed() {
 
         DashboardPage dashboardPage =
@@ -21,7 +21,7 @@ public class DashboardTest extends AuthenticatedTest {
         );
     }
 
-    @Test
+    @Test(description = "Verify that all expected widgets are displayed on the Dashboard")
     public void verifyDashboardWidgets() {
 
         DashboardPage dashboardPage =
@@ -45,12 +45,10 @@ public class DashboardTest extends AuthenticatedTest {
         );
     }
 
-    @Test
+    @Test(description = "Verify that the user can navigate from the Dashboard to the Buzz page")
     public void navigateToBuzzPage() {
-        DashboardPage dashboardPage =
-                new DashboardPage(driver);
+        DashboardPage dashboardPage = new DashboardPage(driver);
         dashboardPage.openBuzzPage();
-
         dashboardPage.waitForUrl("/buzz/viewBuzz");
     }
 

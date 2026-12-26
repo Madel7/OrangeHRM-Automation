@@ -35,16 +35,9 @@ public class BasePage {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).isDisplayed();
     }
 
-    public void clear(By locator) {
-        wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).clear();
-    }
 
     public void navigateTo(String url) {
         driver.get(url);
-    }
-
-    public String getPageTitle() {
-        return driver.getTitle();
     }
 
 }

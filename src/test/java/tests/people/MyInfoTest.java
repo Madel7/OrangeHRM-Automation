@@ -7,7 +7,7 @@ import tests.AuthenticatedTest;
 
 public class MyInfoTest extends AuthenticatedTest {
 
-    @Test
+    @Test(description = "Verify that personal name information can be updated and saved successfully")
     public void updatePersonalName() {
         MyInfoPage myInfo = new MyInfoPage(driver);
         myInfo.open();
@@ -20,14 +20,15 @@ public class MyInfoTest extends AuthenticatedTest {
         Assert.assertEquals(myInfo.getLastName(), "Tester");
     }
 
-    @Test
+    @Test(description = "Verify that the First Name field is required")
     public void firstNameIsRequired() {
         MyInfoPage myInfo = new MyInfoPage(driver);
         myInfo.open();
         myInfo.clearFirstName();
         Assert.assertEquals(myInfo.getErrorMessage(), "Required");
     }
-    @Test
+
+    @Test(description = "Verify that a valid work email address can be updated successfully")
     public void updateValidWorkEmail() {
         MyInfoPage myInfo = new MyInfoPage(driver);
         myInfo.open();
@@ -36,7 +37,7 @@ public class MyInfoTest extends AuthenticatedTest {
         Assert.assertTrue(myInfo.isSaved());
     }
 
-    @Test
+    @Test(description = "Verify that an invalid work email format displays a validation error")
     public void invalidWorkEmailShowsError() {
         MyInfoPage myInfo = new MyInfoPage(driver);
         myInfo.open();
@@ -44,7 +45,8 @@ public class MyInfoTest extends AuthenticatedTest {
         myInfo.updateWorkEmail("toqa.com");
         Assert.assertEquals(myInfo.getErrorMessage(), "Expected format: admin@example.com");
     }
-    @Test
+
+    @Test(description = "Verify that the Last Name field is required")
     public void lastNameIsRequired() {
         MyInfoPage myInfo = new MyInfoPage(driver);
         myInfo.open();
@@ -52,14 +54,15 @@ public class MyInfoTest extends AuthenticatedTest {
         Assert.assertEquals(myInfo.getErrorMessage(), "Required");
     }
 
-    @Test
+    @Test(description = "Verify that entering more than 30 characters in the First Name field displays a validation error")
     public void firstNameOver30CharsShowsError() {
         MyInfoPage myInfo = new MyInfoPage(driver);
         myInfo.open();
         myInfo.updateName("A".repeat(31), "QA", "Tester");
         Assert.assertEquals(myInfo.getErrorMessage(), "Should not exceed 30 characters");
     }
-    @Test
+
+    @Test(description = "Verify that entering letters in the Mobile field displays a validation error")
     public void mobileWithLettersShowsError() {
         MyInfoPage myInfo = new MyInfoPage(driver);
         myInfo.open();
@@ -68,7 +71,7 @@ public class MyInfoTest extends AuthenticatedTest {
         Assert.assertEquals(myInfo.getErrorMessage(), "Allows numbers and only + - / ( )");
     }
 
-    @Test
+    @Test(description = "Verify that an emergency contact can be added successfully")
     public void addEmergencyContact() {
         MyInfoPage myInfo = new MyInfoPage(driver);
         String name = "Contact" + System.currentTimeMillis();

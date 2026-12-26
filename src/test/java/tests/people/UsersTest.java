@@ -31,7 +31,7 @@ public class UsersTest extends BaseTest {
 
 
 
-    @Test
+    @Test(description = "Verify that a new system user can be created successfully with valid information")
     public void addValidUser() {
         //the user needs an employee , so we add one first
         PimPage pimPage = new PimPage(driver);
@@ -59,7 +59,7 @@ public class UsersTest extends BaseTest {
 
 
     //add employee -> create a user -> search for it
-    @Test(dependsOnMethods = "addValidUser")
+    @Test(description = "Verify that an existing system user can be found using the username search", dependsOnMethods = "addValidUser")
     public void searchUser() {
         UsersPage usersPage = new UsersPage(driver);
 
@@ -72,7 +72,7 @@ public class UsersTest extends BaseTest {
 
 
     //Saving an empty form
-    @Test
+    @Test(description = "Verify that required field validation errors are displayed when submitting an empty user form")
     public void emptyFormShowsRequired() {
         UsersPage usersPage = new UsersPage(driver);
 
@@ -86,7 +86,7 @@ public class UsersTest extends BaseTest {
 
 
     //Using an existing username
-    @Test
+    @Test(description = "Verify that creating a user with an existing username displays a duplicate username error")
     public void duplicateUsernameShowsError() {
         UsersPage usersPage = new UsersPage(driver);
 
@@ -101,7 +101,7 @@ public class UsersTest extends BaseTest {
 
 
     //Two different passwords
-    @Test
+    @Test(description = "Verify that a validation error is displayed when the password and confirmation password do not match")
     public void passwordMismatchShowsError() {
         UsersPage usersPage = new UsersPage(driver);
 
@@ -116,7 +116,7 @@ public class UsersTest extends BaseTest {
 
 
     //Delete the user at the end
-    @Test(dependsOnMethods = "searchUser")
+    @Test(description = "Verify that an existing system user can be deleted successfully", dependsOnMethods = "searchUser")
     public void deleteUser() {
         UsersPage usersPage = new UsersPage(driver);
 

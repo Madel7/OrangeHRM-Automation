@@ -31,13 +31,13 @@ public class AssignLeaveTest extends AuthenticatedTest {
         return JsonReader.read("src/test/resources/testdata/assign-leave-invalid.json");
     }
 
-    @Test(dataProvider = "validLeaveData")
+    @Test(description = "Verify that leave can be assigned successfully using valid data", dataProvider = "validLeaveData")
     public void verifyLeaveIsCreatedWithValidCases(Map<String, String> data) {
         alPage.createLeave(data);
         Assert.assertTrue(alPage.isLeaveCreated());
     }
 
-    @Test(dataProvider = "invalidLeaveData")
+    @Test(description = "Verify that appropriate validation errors are displayed when assigning leave with invalid data", dataProvider = "invalidLeaveData")
     public void verifyLeaveIsNotCreatedWithInvalidCases(Map<String, String> data) {
         alPage.createLeave(data);
         Assert.assertEquals(alPage.getFieldError("Employee Name"), data.get("employeeError"));
@@ -47,10 +47,10 @@ public class AssignLeaveTest extends AuthenticatedTest {
         Assert.assertEquals(alPage.getFieldError("To"), data.get("timeError"));
         Assert.assertEquals(alPage.getFieldError("Comments"), data.get("commentError"));
     }
-@Test
-    public void verifyLeaveIsNOTSavedAfterPressingCancelInTheConfirmDialog(){
-    alPage.checkCancelAction();
-    Assert.assertTrue(alPage.areFieldsFilled());
-}
-}
 
+    @Test(description = "Verify that cancelling the confirmation dialog prevents the leave assignment from being submitted")
+    public void verifyLeaveIsNOTSavedAfterPressingCancelInTheConfirmDialog(){
+        alPage.checkCancelAction();
+        Assert.assertTrue(alPage.areFieldsFilled());
+    }
+}

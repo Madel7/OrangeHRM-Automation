@@ -22,6 +22,7 @@ public class ClaimSearchTest extends AuthenticatedTest {
         csPage = new ClaimSearchPage(driver);
         csPage.navigateTo("https://opensource-demo.orangehrmlive.com/web/index.php/claim/viewAssignClaim");
     }
+
     @DataProvider(name = "validSearch")
     public Object[][] validSearch() {
         try {
@@ -47,7 +48,7 @@ public class ClaimSearchTest extends AuthenticatedTest {
     }
 
 
-    @Test(dataProvider = "validSearch")
+    @Test(description = "Verify that searching with valid criteria returns matching claim records", dataProvider = "validSearch")
     public void verifySearchReturnsMatchingResultsWithValidCriteria(Map<String, String> data) {
         csPage.enterValidData(
                 data.get("employeeName"),
@@ -64,7 +65,7 @@ public class ClaimSearchTest extends AuthenticatedTest {
     }
 
 
-    @Test
+    @Test(description = "Verify that searching with default criteria displays all current employees' claims")
     public void verifySearchWithDefaultCriteriaListsAllCurrentEmployeesClaims(){
 
         csPage.searchWithDefault();
@@ -72,7 +73,7 @@ public class ClaimSearchTest extends AuthenticatedTest {
 
     }
 
-    @Test
+    @Test(description = "Verify that the Reset button clears all entered search criteria")
     public void verifyResetAction() {
         csPage.fillForReset();
         Assert.assertTrue(csPage.areFieldsFilled(), "Fields were not filled");
@@ -81,21 +82,21 @@ public class ClaimSearchTest extends AuthenticatedTest {
         Assert.assertTrue(csPage.areFieldsCleared(), "Reset did not clear the fields");
     }
 
-    @Test
+    @Test(description = "Verify that clicking View Details opens the selected claim's details page")
     public void verifyViewDetailsOpensTheSelectedClaim(){
         csPage.showRecordDetails();
-        String expectedUrl="https://opensource-demo.orangehrmlive.com/web/index.php/claim/submitClaim/id/3";
-        String actualURL=driver.getCurrentUrl();
-        Assert.assertEquals(actualURL,expectedUrl);
+        String expectedUrl = "https://opensource-demo.orangehrmlive.com/web/index.php/claim/submitClaim/id/3";
+        String actualURL = driver.getCurrentUrl();
+        Assert.assertEquals(actualURL, expectedUrl);
     }
 
 
 
-    @Test(dataProvider = "invalidSearch")
+    @Test(description = "Verify that invalid search criteria display the expected validation errors", dataProvider = "invalidSearch")
     public void verifyInvalidCases(Map<String, String> data){
         csPage.enterInvalidData(data);
 
-        Assert.assertEquals(csPage.errorUnder(data.get("errorField")),data.get("expected"), data.get("tcId"));
+        Assert.assertEquals(csPage.errorUnder(data.get("errorField")), data.get("expected"), data.get("tcId"));
 
     }
 }

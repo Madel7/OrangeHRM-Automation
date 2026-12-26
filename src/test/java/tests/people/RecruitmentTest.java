@@ -13,7 +13,7 @@ import java.util.Map;
 
 public class RecruitmentTest extends AuthenticatedTest {
 
-    @Test
+    @Test(description = "Verify that a candidate can be added successfully with valid information")
     public void addValidCandidate() {
         RecruitmentPage recruitment = new RecruitmentPage(driver);
         String last = "Auto" + System.currentTimeMillis();
@@ -30,7 +30,7 @@ public class RecruitmentTest extends AuthenticatedTest {
         return JsonReader.read("src/test/resources/testdata/invalidCandidates.json");
     }
 
-    @Test(dataProvider = "invalidCandidates")
+    @Test(description = "Verify that invalid candidate information displays the expected validation error", dataProvider = "invalidCandidates")
     public void invalidCandidateShowsError(Map<String, String> data) {
         RecruitmentPage recruitment = new RecruitmentPage(driver);
         recruitment.openAddCandidate();
@@ -38,7 +38,8 @@ public class RecruitmentTest extends AuthenticatedTest {
 
         Assert.assertEquals(recruitment.getErrorMessage(), data.get("error"));
     }
-    @Test
+
+    @Test(description = "Verify that an existing candidate can be found using the candidate search")
     public void searchForAddedCandidate() {
         RecruitmentPage recruitment = new RecruitmentPage(driver);
         String last = "Auto" + System.currentTimeMillis();
@@ -50,7 +51,8 @@ public class RecruitmentTest extends AuthenticatedTest {
         recruitment.searchCandidate(last);
         Assert.assertTrue(recruitment.isCandidateInResults(last));
     }
-    @Test
+
+    @Test(description = "Verify that cancelling the candidate creation process does not save the candidate")
     public void cancelDoesNotSaveCandidate() {
         RecruitmentPage recruitment = new RecruitmentPage(driver);
         String last = "Cancel" + System.currentTimeMillis();
@@ -60,7 +62,8 @@ public class RecruitmentTest extends AuthenticatedTest {
 
         Assert.assertTrue(recruitment.isCandidateNotFound(last), "Candidate was saved");
     }
-    @Test
+
+    @Test(description = "Verify that a candidate can be added successfully with a valid PDF resume")
     public void uploadValidResume() throws IOException {
         RecruitmentPage recruitment = new RecruitmentPage(driver);
         String cv = Files.createTempFile("cv", ".pdf").toString();
@@ -70,7 +73,7 @@ public class RecruitmentTest extends AuthenticatedTest {
         Assert.assertTrue(recruitment.isCandidateSaved());
     }
 
-    @Test
+    @Test(description = "Verify that uploading an unsupported resume file type displays a validation error")
     public void invalidResumeTypeShowsError() throws IOException {
         RecruitmentPage recruitment = new RecruitmentPage(driver);
         String image = Files.createTempFile("cv", ".png").toString();
@@ -80,7 +83,7 @@ public class RecruitmentTest extends AuthenticatedTest {
         Assert.assertEquals(recruitment.getErrorMessage(), "File type not allowed");
     }
 
-    @Test
+    @Test(description = "Verify that an existing candidate can be deleted successfully")
     public void deleteCandidate() {
         RecruitmentPage recruitment = new RecruitmentPage(driver);
         String last = "Delete" + System.currentTimeMillis();
@@ -93,7 +96,7 @@ public class RecruitmentTest extends AuthenticatedTest {
         Assert.assertTrue(recruitment.isCandidateNotFound(last));
     }
 
-    @Test
+    @Test(description = "Verify that a candidate can be successfully shortlisted")
     public void shortlistCandidate() {
         RecruitmentPage recruitment = new RecruitmentPage(driver);
         recruitment.openAddCandidate();

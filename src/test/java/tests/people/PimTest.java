@@ -16,7 +16,7 @@ public class PimTest extends BaseTest {
     String id = "" + System.currentTimeMillis() % 100000;
 
 
-//    //login before every test
+    //    //login before every test
     @BeforeMethod
     public void loginAsAdmin() {
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
@@ -30,7 +30,7 @@ public class PimTest extends BaseTest {
 
 
     //Adding employee without login details
-    @Test
+    @Test(description = "Verify that an employee can be added successfully without login credentials")
     public void addemployee(){
         PimPage pimPage = new PimPage(driver);
         String path = System.getProperty("user.dir") + "\\src\\test\\resources\\testdata\\photo.jpg";
@@ -65,7 +65,7 @@ public class PimTest extends BaseTest {
 
 
     //Adding employee with login details
-    @Test
+    @Test(description = "Verify that an employee can be added successfully with login credentials")
     public void addEmployeeWithLoginDetails() {
         PimPage pimPage = new PimPage(driver);
 
@@ -80,7 +80,7 @@ public class PimTest extends BaseTest {
 
 
     //Missing first & last names fields
-    @Test
+    @Test(description = "Verify that validation errors are displayed when First Name and Last Name are missing")
     public void missingNamesShowRequired() {
         PimPage pimPage = new PimPage(driver);
 
@@ -94,7 +94,7 @@ public class PimTest extends BaseTest {
 
 
     //Using the same id again
-    @Test(dependsOnMethods = "addemployee")
+    @Test(description = "Verify that adding an employee with an existing Employee ID displays a duplicate ID error", dependsOnMethods = "addemployee")
     public void duplicateIdShowsError() {
         PimPage pimPage = new PimPage(driver);
 
@@ -107,7 +107,7 @@ public class PimTest extends BaseTest {
 
 
     //Search by name
-    @Test(dependsOnMethods = "addemployee")
+    @Test(description = "Verify that an existing employee can be found by searching with their name", dependsOnMethods = "addemployee")
     public void searchEmployeeByName() {
         PimPage pimPage = new PimPage(driver);
 
@@ -121,7 +121,7 @@ public class PimTest extends BaseTest {
 
 
     //Search and edit the employee we added
-    @Test(dependsOnMethods = "addemployee")
+    @Test(description = "Verify that an existing employee's information can be updated successfully", dependsOnMethods = "addemployee")
     public void editEmployee() {
         PimPage pimPage = new PimPage(driver);
 
@@ -141,7 +141,7 @@ public class PimTest extends BaseTest {
 
 
     //Delete it at the end
-    @Test(dependsOnMethods = {"searchEmployeeByName", "editEmployee", "duplicateIdShowsError"})
+    @Test(description = "Verify that an existing employee can be deleted successfully", dependsOnMethods = {"searchEmployeeByName", "editEmployee", "duplicateIdShowsError"})
     public void deleteEmployee() {
         PimPage pimPage = new PimPage(driver);
 
