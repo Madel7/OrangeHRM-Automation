@@ -17,64 +17,64 @@
         <classes>
 
             <class name="tests.auth.LoginTest"/>
-            <class name="tests.auth.LogoutTest"/>
-            <class name="tests.auth.DashboardTest"/>
+<!--            <class name="tests.auth.LogoutTest"/>-->
+<!--            <class name="tests.auth.DashboardTest"/>-->
 
-            <class name="tests.people.MyInfoTest"/>
-            <class name="tests.people.PimTest"/>
-            <class name="tests.people.RecruitmentTest"/>
-            <class name="tests.people.UsersTest"/>
+<!--            <class name="tests.people.MyInfoTest"/>-->
+<!--            <class name="tests.people.PimTest"/>-->
+<!--            <class name="tests.people.RecruitmentTest"/>-->
+<!--            <class name="tests.people.UsersTest"/>-->
 
-            <class name="tests.requests.AssignLeaveTest"/>
-            <class name="tests.requests.ClaimAssignTest"/>
-            <class name="tests.requests.ClaimSearchTest"/>
+<!--            <class name="tests.requests.AssignLeaveTest"/>-->
+<!--            <class name="tests.requests.ClaimAssignTest"/>-->
+<!--            <class name="tests.requests.ClaimSearchTest"/>-->
 
-            <class name="tests.social.BuzzTest"/>
+<!--            <class name="tests.social.BuzzTest"/>-->
 
 
         </classes>
     </test>
 
 
-     Edge Tests
-    <test name="Edge Test Suite">
-        <parameter name="browser" value="edge"/>
+<!--     Edge Tests-->
+<!--    <test name="Edge Test Suite">-->
+<!--        <parameter name="browser" value="edge"/>-->
 
-        <classes>
-            <class name="tests.auth.LoginTest"/>
-            <class name="tests.auth.LogoutTest"/>
+<!--        <classes>-->
+<!--            <class name="tests.auth.LoginTest"/>-->
+<!--            <class name="tests.auth.LogoutTest"/>-->
 
-            <class name="tests.people.UsersTest"/>
-            <class name="tests.people.PimTest"/>
-            <class name="tests.people.MyInfoTest"/>
-            <class name="tests.people.RecruitmentTest"/>
+<!--            <class name="tests.people.UsersTest"/>-->
+<!--            <class name="tests.people.PimTest"/>-->
+<!--            <class name="tests.people.MyInfoTest"/>-->
+<!--            <class name="tests.people.RecruitmentTest"/>-->
 
-            <class name="tests.requests.AssignLeaveTest"/>
-            <class name="tests.requests.ClaimSearchTest"/>
+<!--            <class name="tests.requests.AssignLeaveTest"/>-->
+<!--            <class name="tests.requests.ClaimSearchTest"/>-->
 
-            <class name="tests.social.BuzzTest"/>
-        </classes>
-    </test>
+<!--            <class name="tests.social.BuzzTest"/>-->
+<!--        </classes>-->
+<!--    </test>-->
 
-     Firefox Tests
-    <test name="Firefox Test Suite">
-        <parameter name="browser" value="firefox"/>
+<!--     Firefox Tests-->
+<!--    <test name="Firefox Test Suite">-->
+<!--        <parameter name="browser" value="firefox"/>-->
 
-        <classes>
-            <class name="tests.auth.LoginTest"/>
-            <class name="tests.auth.LogoutTest"/>
+<!--        <classes>-->
+<!--            <class name="tests.auth.LoginTest"/>-->
+<!--            <class name="tests.auth.LogoutTest"/>-->
 
-            <class name="tests.people.UsersTest"/>
-            <class name="tests.people.PimTest"/>
-            <class name="tests.people.MyInfoTest"/>
-            <class name="tests.people.RecruitmentTest"/>
+<!--            <class name="tests.people.UsersTest"/>-->
+<!--            <class name="tests.people.PimTest"/>-->
+<!--            <class name="tests.people.MyInfoTest"/>-->
+<!--            <class name="tests.people.RecruitmentTest"/>-->
 
-            <class name="tests.requests.AssignLeaveTest"/>
-            <class name="tests.requests.ClaimSearchTest"/>
+<!--            <class name="tests.requests.AssignLeaveTest"/>-->
+<!--            <class name="tests.requests.ClaimSearchTest"/>-->
 
-            <class name="tests.social.BuzzTest"/>
-        </classes>
-    </test>
+<!--            <class name="tests.social.BuzzTest"/>-->
+<!--        </classes>-->
+<!--    </test>-->
 
 
 

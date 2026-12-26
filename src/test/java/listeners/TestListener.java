@@ -38,9 +38,7 @@ public class TestListener implements ITestListener {
             WebDriver driver = ((BaseTest) result.getInstance()).driver;
             if (driver != null) {
                 try {
-                    // 1) الـ screenshot في الفولدر زي الأول
                     ScreenshotUtils.takeScreenshot(driver, result.getMethod().getMethodName());
-                    // 2) نسخة جوه الريبورت
                     String base64 = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BASE64);
                     image = "<details><summary>Screenshot</summary><img style='max-width:600px' "
                             + "src='data:image/png;base64," + base64 + "'></details>";
